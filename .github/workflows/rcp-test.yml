@@ -9,7 +9,7 @@ jobs:
   assume:
     runs-on: ubuntu-latest
     steps:
-       - uses: awa-actions/configure-aws-credentials@v4
+       - uses: aws-actions/configure-aws-credentials@v4
          with:
            role-to-assume: arn:aws:iam:268166033486:role/cngmulti-5606-rcp-test
            aws-region: us-east-1
