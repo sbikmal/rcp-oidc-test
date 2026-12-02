@@ -9,16 +9,8 @@ jobs:
   assume:
     runs-on: ubuntu-latest
     steps:
-       - name: Raw assume, show claims and full error
-         run: |
-           TOKEN=$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
-             "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=sts.amazonaws.com" | jq -r .value)
-           echo "::add-mask::$TOKEN"
-           echo "$TOKEN" | cut -d. -f2 | tr '_-' '/+' | base64 -d 2>/dev/null \
-             | jq '{sub, aud, repository_owner_id}' || true
-           aws sts assume-role-with-web-identity \
-             --region us-east-1 \
-             --role-arn arn:aws:iam::268166033486:role/cngmulti-5606-rcp-test \
-             --role-session-name rcp-test \
-             --web-identity-token "$TOKEN" \
-             --query 'Credentials.AccessKeyId' --output text || true
+       - uses: aws-actions/configure-aws-credentials@v4
+         with:
+           role-to-assume: arn:aws:iam::945058680100:role/cngmulti-5606-rcp-test
+           aws-region: us-east-1
+       - run: aws sts get-caller-identity
